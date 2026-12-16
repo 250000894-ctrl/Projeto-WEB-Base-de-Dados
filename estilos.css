@@ -41,3 +41,19 @@ body{
     border-radius: 30px;
     text-align: center;
 }
+
+#tit{
+    text-align: center;
+    background-color: lightgray;
+    border: 1px solid black;
+    border-radius: 10px;
+}
+
+#dashboard{
+    background-color: whitesmoke;
+    width: 200px;
+    padding: 20px;
+    border: 1px solid black;
+    border-radius: 10px;
+    align-items: center;
+}
