@@ -1,3 +1,32 @@
+<?php
+    session_start();
+    require("../ligacao.php");
+    $aviso = "";
+    
+    if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['btnSubmit'])) {
+        $nome = trim($_POST['nome']);
+        $password = $_POST['pass'];
+        
+        try {
+            $sql = "SELECT user_password FROM users WHERE user_name = :nome";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([':nome' => $nome]);
+
+            $hashedPass = $stmt->fetchColumn();
+
+            if($hashedPass && password_verify($password, $hashedPass)){
+                header("Location: dashboard.php");
+                exit;
+            }
+            else{
+                $aviso = "Nome ou password incorretos";   
+            }
+        } catch(PDOException $e) {
+            $aviso = "Ocorreu erro a iniciar sessão";
+        }
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +36,8 @@
     <link rel="stylesheet" href="../estilos.css">
 </head>
 <body>
-    <form action="action_page.php" method="post" id="formConta">
+    <h1><?= $aviso ?></h1>
+    <form action="login.php" method="post" id="formConta">
         <div class="container" id="divLogin">
             <label for="nome"><b>Nome</b></label>
             <input type="text" placeholder="Insira o nome" name="nome" required>
@@ -17,7 +47,7 @@
             <label for="pass"><b>Password</b></label>
             <input type="password" placeholder="Insira a password" name="pass" required>
 
-            <button type="submit" id="btnSubmit">Login</button>
+            <button type="submit" name="btnSubmit" id="btnSubmit">Login</button>
             
         </div>
         <span>Esqueceu a <a href="#">password?</a></span>

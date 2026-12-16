@@ -50,7 +50,7 @@
             <label for="confPass"><b>Confirmar password</b></label>
             <input type="password" placeholder="Insira a password novamente" name="confPass" required>
 
-            <label for="email"><b>Confirmar password</b></label>
+            <label for="email"><b>Email</b></label>
             <input type="email" placeholder="Insira o email" name="email" required>
 
             <button type="submit" name="btnSubmit" id="btnSubmit">Registrar</button>
