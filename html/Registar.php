@@ -36,7 +36,6 @@
     <link rel="stylesheet" href="../estilos.css">
 </head>
 <body>
-    <h1><?php echo $aviso ?></h1>
     <form action="" method="post" id="formConta">
         <div class="container" id="divLogin">
             <label for="nome"><b>Nome</b></label>
@@ -58,6 +57,7 @@
         </div>
         <span>Ja tem Conta? Clique <a href="login.php">aqui</a> para dar login.</span>
         <a href="dashboard.html" class="btn" id="btnVoltar">Voltar</a>
+        <h1 style="text-align: center;color: red;"><?php echo $aviso ?></h1>
     </form>
 </body>
 </html>

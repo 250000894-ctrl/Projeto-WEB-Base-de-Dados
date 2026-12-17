@@ -15,6 +15,8 @@
             $hashedPass = $stmt->fetchColumn();
 
             if($hashedPass && password_verify($password, $hashedPass)){
+                $_SESSION['nome'] = $nome;
+                $_SESSION['loggedin'] = true;
                 header("Location: dashboard.php");
                 exit;
             }
