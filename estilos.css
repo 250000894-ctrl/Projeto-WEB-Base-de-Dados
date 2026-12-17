@@ -107,13 +107,13 @@ body{
     transition: background-color 0.2s, transform 0.2s;
 }
 
-.btn-tabela:hover {
+.btnTabela:hover {
     background-color: mediumseagreen;
     transform: translateY(-2px);
 }
 
 @media (max-width: 480px) {
-    .grelha-tabelas {
+    .gridTabelas {
         grid-template-columns: 1fr;
     }
 }
