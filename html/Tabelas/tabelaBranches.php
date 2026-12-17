@@ -5,8 +5,7 @@
         'maisProdutos' => 'produtos DESC',
         'menosProdutos' => 'produtos ASC',
         'precoBaixo' => 'preco_medio ASC',
-        'precoAlto' => 'preco_medio DESC',
-        'porCidade' => 'supermaket_city ASC'
+        'precoAlto' => 'preco_medio DESC'
     ];
 
     $opcao = $_GET['opcao'] ?? 'maisProdutos';
@@ -41,12 +40,11 @@
         <button name="opcao" value="menosProdutos">Com menos produtos</button>
         <button name="opcao" value="precoBaixo">Preço médio mais baixo</button>
         <button name="opcao" value="precoAlto">Preço médio mais alto</button>
-        <button name="opcao" value="porCidade">Por cidade</button>
     </form>
 
     <table border="1">
         <tr>
-            <th>Nome</th>
+            <th>Branch</th>
             <th>Cidade</th>
             <th>Nº de produtos</th>
             <th>Preço médio</th>
